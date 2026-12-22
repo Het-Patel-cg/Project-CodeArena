@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeArena — Original browser-based coding practice platform. Trace logic step by step, run JavaScript tests in a sandbox, and track your progress.">
+  <meta name="author" content="CodeArena">
+  <meta name="keywords" content="CodeArena, coding practice, algorithms, data structures, JavaScript, problem solving">
+  <title>CodeArena &mdash; Trace First. Run Fast.</title>
+  <link rel="icon" type="image/png" href="assets/codearena-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="CodeArena.css">
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="CodeArena.html" aria-label="CodeArena Home">
+        <img class="brand-icon" src="assets/codearena-icon.png" alt="CodeArena emblem" width="38" height="38">
+        <span class="brand-wordmark">Code<span class="brand-accent">Arena</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="CodeArena.html" aria-current="page">Home</a></li>
+        <li><a class="nav-link" href="CodeArena1.html">Problems</a></li>
+        <li><a class="nav-link" href="CodeArena4.html">Workspace</a></li>
+        <li class="dropdown">
+          <a class="nav-link dropdown-trigger" href="CodeArena1.html">Topics &#9662;</a>
+          <ul class="dropdown-menu" id="topic-dropdown">
+            <li><a href="CodeArena1.html?topic=All" data-topic-pick="All">All Topics</a></li>
+            <li><a href="CodeArena1.html?topic=Arrays" data-topic-pick="Arrays">Arrays</a></li>
+            <li><a href="CodeArena1.html?topic=Strings" data-topic-pick="Strings">Strings</a></li>
+            <li><a href="CodeArena1.html?topic=Hash+Maps" data-topic-pick="Hash Maps">Hash Maps</a></li>
+            <li><a href="CodeArena1.html?topic=Stacks" data-topic-pick="Stacks">Stacks</a></li>
+            <li><a href="CodeArena1.html?topic=Dynamic+Programming" data-topic-pick="Dynamic Programming">Dynamic Programming</a></li>
+            <li><a href="CodeArena1.html?topic=Sliding+Window" data-topic-pick="Sliding Window">Sliding Window</a></li>
+            <li><a href="CodeArena1.html?topic=Binary+Search" data-topic-pick="Binary Search">Binary Search</a></li>
+            <li><a href="CodeArena1.html?topic=Two+Pointers" data-topic-pick="Two Pointers">Two Pointers</a></li>
+            <li><a href="CodeArena1.html?topic=Intervals" data-topic-pick="Intervals">Intervals</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="CodeArena3.html">Patterns</a></li>
+        <li><a class="nav-link" href="CodeArena2.html">Submissions</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="streak-pill" id="nav-streak" title="Current daily streak">&#9733; 0 day streak</span>
+        <div class="theme-switcher" id="theme-switcher">
+          <button type="button" class="btn btn-ghost theme-toggle-btn" id="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Change website theme">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span id="theme-current-label">Midnight</span>
+            <span class="theme-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Select website theme">
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="true" class="theme-option" data-theme-value="midnight">
+                <span class="theme-swatch swatch-midnight" aria-hidden="true"></span>
+                <span class="theme-option-name">Midnight</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="light">
+                <span class="theme-swatch swatch-light" aria-hidden="true"></span>
+                <span class="theme-option-name">Daylight</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="amber">
+                <span class="theme-swatch swatch-amber" aria-hidden="true"></span>
+                <span class="theme-option-name">Amber Code</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="violet">
+                <span class="theme-swatch swatch-violet" aria-hidden="true"></span>
+                <span class="theme-option-name">Cyber Violet</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <!-- Hero & Mastery Progress Ring -->
+    <section class="hero-section" aria-label="CodeArena overview">
+      <div class="hero-copy">
+        <span class="hero-ribbon">Trace first &bull; Zero setup</span>
+        <h1>Code Smarter. <span class="accent-text">Win the Trace.</span></h1>
+        <p class="hero-subtitle">
+          Unlike static judges, <strong>CodeArena</strong> lets you step through a visual <em>dry-run trace</em> before you code, debug live with <code>console.log()</code>, and run sandboxed tests right in a resizable split-pane IDE.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="CodeArena4.html" id="continue-solving-btn">&#9654; Start Solving</a>
+          <a class="btn btn-outline" href="CodeArena1.html">Browse Problems &rarr;</a>
+        </div>
+      </div>
+
+      <aside class="mastery-card" aria-label="Your mastery progress">
+        <div class="progress-ring" id="progress-ring">
+          <div class="progress-ring-inner">
+            <strong id="ring-value">0 / 18</strong>
+            <small id="ring-pct">0%</small>
+          </div>
+        </div>
+
+        <div class="mastery-bars">
+          <div class="meter-row">
+            <div class="meter-head">
+              <span class="easy-color">Easy</span>
+              <span id="stat-easy">0 / 7</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill easy" id="bar-easy"></div></div>
+          </div>
+
+          <div class="meter-row">
+            <div class="meter-head">
+              <span class="medium-color">Medium</span>
+              <span id="stat-medium">0 / 9</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill medium" id="bar-medium"></div></div>
+          </div>
+
+          <div class="meter-row">
+            <div class="meter-head">
+              <span class="hard-color">Hard</span>
+              <span id="stat-hard">0 / 2</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill hard" id="bar-hard"></div></div>
+          </div>
+
+          <div class="meter-row">
+            <div class="meter-head">
+              <span>Acceptance</span>
+              <span id="stat-pass-rate">No runs yet</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="bar-pass-rate"></div></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Daily Challenge & Recent Activity -->
+    <section class="home-highlights" aria-label="Daily challenge and recent activity">
+      <article class="daily-card" id="daily-card">
+        <div class="daily-head">
+          <span class="feature-tag">Daily Challenge</span>
+          <span class="daily-date" id="daily-date">Today</span>
+        </div>
+        <h2 class="daily-title" id="daily-title">Budget Pair Match</h2>
+        <div class="badge-row">
+          <span class="difficulty-badge" id="daily-difficulty" data-difficulty="Easy">Easy</span>
+          <span class="topic-badge" id="daily-topic">Hash Maps</span>
+          <span class="status-badge" id="daily-status">Unsolved</span>
+        </div>
+        <p class="muted" id="daily-summary">Keep your daily streak alive by solving today&apos;s featured problem with full hidden tests.</p>
+        <div class="daily-actions">
+          <a class="btn btn-primary" href="CodeArena4.html?id=1" id="daily-solve-btn">&#9654; Solve Daily</a>
+          <button type="button" class="btn btn-outline" id="home-random-btn">Pick Random</button>
+        </div>
+      </article>
+
+      <article class="recent-card">
+        <div class="daily-head">
+          <span class="feature-tag">Recent Activity</span>
+          <a href="CodeArena2.html" class="pattern-topic-link">View All &rarr;</a>
+        </div>
+        <ul class="recent-list" id="home-recent-list">
+          <li class="recent-item">
+            <span class="muted">No submissions yet. Solve your first challenge to start tracking runs!</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Explore Pages Section -->
+    <section class="explore-section" aria-labelledby="explore-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="explore-heading">Explore CodeArena</h2>
+          <p class="muted">Every workflow has its own clean, distraction-free page.</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <a class="feature-card" href="CodeArena1.html">
+          <span class="feature-tag">Catalog</span>
+          <h3>Problem Catalog</h3>
+          <p>Quick topic chips, sorting, inline bookmarks, and a one-click random unsolved picker.</p>
+          <span class="feature-cta">Open Catalog &rarr;</span>
+        </a>
+
+        <a class="feature-card" href="CodeArena4.html">
+          <span class="feature-tag">IDE</span>
+          <h3>Coding Workspace</h3>
+          <p>Resizable split panes, line numbers, console.log output, testcase pills, and dry-run trace tabs.</p>
+          <span class="feature-cta">Open Workspace &rarr;</span>
+        </a>
+
+        <a class="feature-card" href="CodeArena3.html">
+          <span class="feature-tag">Reference</span>
+          <h3>Pattern Cheat Sheet</h3>
+          <p>6 copy-ready algorithm templates linked directly to matching problems and filtered topics.</p>
+          <span class="feature-cta">View Patterns &rarr;</span>
+        </a>
+
+        <a class="feature-card" href="CodeArena2.html">
+          <span class="feature-tag">History</span>
+          <h3>Submissions Log</h3>
+          <p>Filter runs by verdict, inspect runtimes and pass bars, and reload any past code instantly.</p>
+          <span class="feature-cta">View History &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <figure class="footer-brand">
+        <a class="brand footer-brand-link" href="CodeArena.html" aria-label="CodeArena Home">
+          <img class="brand-icon footer-icon" src="assets/codearena-icon.png" alt="CodeArena emblem" width="42" height="42">
+          <span class="brand-wordmark footer-wordmark">Code<span class="brand-accent">Arena</span></span>
+        </a>
+        <figcaption>Independent coding practice &mdash; built with pure HTML5, CSS3 &amp; JS DOM.</figcaption>
+      </figure>
+
+      <div class="footer-links-col">
+        <h4>Navigate</h4>
+        <ul class="footer-list">
+          <li><a href="CodeArena.html">Home</a></li>
+          <li><a href="CodeArena1.html">Problem Catalog</a></li>
+          <li><a href="CodeArena4.html">Coding Workspace</a></li>
+          <li><a href="CodeArena3.html">Pattern Cheat Sheet</a></li>
+          <li><a href="CodeArena2.html">Submissions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-note">
+        <h4>Originality Note</h4>
+        <p class="muted">
+          &copy; 2026 CodeArena. All branding, layout, problem stories, examples, hints, and test cases are original work created for CodeArena.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="CodeArena1.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
