@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quick-reference algorithm patterns and templates for CodeArena challenges.">
+  <title>Patterns &mdash; CodeArena</title>
+  <link rel="icon" type="image/png" href="assets/codearena-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="CodeArena.css">
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="CodeArena.html" aria-label="CodeArena Home">
+        <img class="brand-icon" src="assets/codearena-icon.png" alt="CodeArena emblem" width="38" height="38">
+        <span class="brand-wordmark">Code<span class="brand-accent">Arena</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="CodeArena.html">Home</a></li>
+        <li><a class="nav-link" href="CodeArena1.html">Problems</a></li>
+        <li><a class="nav-link" href="CodeArena4.html">Workspace</a></li>
+        <li class="dropdown">
+          <a class="nav-link dropdown-trigger" href="CodeArena1.html">Topics &#9662;</a>
+          <ul class="dropdown-menu" id="topic-dropdown">
+            <li><a href="CodeArena1.html?topic=All" data-topic-pick="All">All Topics</a></li>
+            <li><a href="CodeArena1.html?topic=Arrays" data-topic-pick="Arrays">Arrays</a></li>
+            <li><a href="CodeArena1.html?topic=Strings" data-topic-pick="Strings">Strings</a></li>
+            <li><a href="CodeArena1.html?topic=Hash+Maps" data-topic-pick="Hash Maps">Hash Maps</a></li>
+            <li><a href="CodeArena1.html?topic=Stacks" data-topic-pick="Stacks">Stacks</a></li>
+            <li><a href="CodeArena1.html?topic=Dynamic+Programming" data-topic-pick="Dynamic Programming">Dynamic Programming</a></li>
+            <li><a href="CodeArena1.html?topic=Sliding+Window" data-topic-pick="Sliding Window">Sliding Window</a></li>
+            <li><a href="CodeArena1.html?topic=Binary+Search" data-topic-pick="Binary Search">Binary Search</a></li>
+            <li><a href="CodeArena1.html?topic=Two+Pointers" data-topic-pick="Two Pointers">Two Pointers</a></li>
+            <li><a href="CodeArena1.html?topic=Intervals" data-topic-pick="Intervals">Intervals</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link active" href="CodeArena3.html" aria-current="page">Patterns</a></li>
+        <li><a class="nav-link" href="CodeArena2.html">Submissions</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="streak-pill" id="nav-streak" title="Current daily streak">&#9733; 0 day streak</span>
+        <div class="theme-switcher" id="theme-switcher">
+          <button type="button" class="btn btn-ghost theme-toggle-btn" id="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Change website theme">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span id="theme-current-label">Midnight</span>
+            <span class="theme-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Select website theme">
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="true" class="theme-option" data-theme-value="midnight">
+                <span class="theme-swatch swatch-midnight" aria-hidden="true"></span>
+                <span class="theme-option-name">Midnight</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="light">
+                <span class="theme-swatch swatch-light" aria-hidden="true"></span>
+                <span class="theme-option-name">Daylight</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="amber">
+                <span class="theme-swatch swatch-amber" aria-hidden="true"></span>
+                <span class="theme-option-name">Amber Code</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="violet">
+                <span class="theme-swatch swatch-violet" aria-hidden="true"></span>
+                <span class="theme-option-name">Cyber Violet</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="page-banner">
+      <div>
+        <span class="page-eyebrow">Quick Reference</span>
+        <h1>CodeArena Pattern Cheat Sheet</h1>
+        <p class="muted">Copy reusable JavaScript templates in one click and jump straight into practice.</p>
+      </div>
+      <div class="page-banner-actions">
+        <a class="btn btn-primary" href="CodeArena1.html">Browse Problems &rarr;</a>
+      </div>
+    </section>
+
+    <section class="card-section" id="patterns-section" aria-labelledby="patterns-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="patterns-heading">Core Algorithm Templates</h2>
+          <p class="muted">Each card includes one-click copy and links to a matching challenge and topic.</p>
+        </div>
+      </div>
+
+      <div class="patterns-columns">
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h3>1. Hash Map Lookup</h3>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p>Store values you have already visited so you can ask <mark>have I seen the partner?</mark> in constant time.</p>
+          <pre><code>const seen = {};
+for (let i = 0; i &lt; nums.length; i++) {
+  const need = target - nums[i];
+  if (need in seen) return [seen[need], i];
+  seen[nums[i]] = i;
+}</code></pre>
+          <div class="pattern-links">
+            <a class="pattern-try-link" href="CodeArena4.html?id=1">Try: Budget Pair Match &rarr;</a>
+            <a class="pattern-topic-link" href="CodeArena1.html?topic=Hash+Maps">Topic &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h3>2. Two Pointers</h3>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p>Move two indices <var>left</var> and <var>right</var> inward to check symmetry or sorted pairs without extra arrays.</p>
+          <pre><code>let left = 0, right = s.length - 1;
+while (left &lt; right) {
+  if (s[left] !== s[right]) return false;
+  left++;
+  right--;
+}
+return true;</code></pre>
+          <div class="pattern-links">
+            <a class="pattern-try-link" href="CodeArena4.html?id=2">Try: Mirror Word Check &rarr;</a>
+            <a class="pattern-topic-link" href="CodeArena1.html?topic=Strings">Topic &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h3>3. Sliding Window</h3>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p>Expand the right edge to gather new items and slide the left edge forward whenever a rule breaks.</p>
+          <pre><code>let left = 0, best = 0;
+const last = {};
+for (let right = 0; right &lt; s.length; right++) {
+  if (last[s[right]] &gt;= left) {
+    left = last[s[right]] + 1;
+  }
+  last[s[right]] = right;
+  best = Math.max(best, right - left + 1);
+}</code></pre>
+          <div class="pattern-links">
+            <a class="pattern-try-link" href="CodeArena4.html?id=5">Try: Unique Signal Finder &rarr;</a>
+            <a class="pattern-topic-link" href="CodeArena1.html?topic=Sliding+Window">Topic &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h3>4. Stack Matching</h3>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p>Push every opening symbol and pop whenever a closer arrives. At the end, the stack must be empty.</p>
+          <pre><code>const stack = [];
+for (const ch of expr) {
+  if (isOpen(ch)) stack.push(ch);
+  else if (stack.pop() !== pair[ch]) {
+    return false;
+  }
+}
+return stack.length === 0;</code></pre>
+          <div class="pattern-links">
+            <a class="pattern-try-link" href="CodeArena4.html?id=4">Try: Balanced Brackets Gate &rarr;</a>
+            <a class="pattern-topic-link" href="CodeArena1.html?topic=Stacks">Topic &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h3>5. Binary Search</h3>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p>Cut a sorted (or half-sorted) search range in half every step for <code>O(log n)</code> lookup.</p>
+          <pre><code>let lo = 0, hi = nums.length - 1;
+while (lo &lt;= hi) {
+  const mid = Math.floor((lo + hi) / 2);
+  if (nums[mid] === target) return mid;
+  // pick the sorted half to keep
+}</code></pre>
+          <div class="pattern-links">
+            <a class="pattern-try-link" href="CodeArena4.html?id=8">Try: Rotated Shelf Search &rarr;</a>
+            <a class="pattern-topic-link" href="CodeArena1.html?topic=Binary+Search">Topic &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h3>6. Rolling DP State</h3>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p>When each answer only depends on the last two results, keep two variables instead of a full table.</p>
+          <pre><code>let prev = 1, curr = 2;
+for (let i = 3; i &lt;= n; i++) {
+  const next = prev + curr;
+  prev = curr;
+  curr = next;
+}</code></pre>
+          <div class="pattern-links">
+            <a class="pattern-try-link" href="CodeArena4.html?id=3">Try: Peak Step Climb &rarr;</a>
+            <a class="pattern-topic-link" href="CodeArena1.html?topic=Dynamic+Programming">Topic &rsaquo;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <figure class="footer-brand">
+        <a class="brand footer-brand-link" href="CodeArena.html" aria-label="CodeArena Home">
+          <img class="brand-icon footer-icon" src="assets/codearena-icon.png" alt="CodeArena emblem" width="42" height="42">
+          <span class="brand-wordmark footer-wordmark">Code<span class="brand-accent">Arena</span></span>
+        </a>
+        <figcaption>Independent coding practice &mdash; built with pure HTML5, CSS3 &amp; JS DOM.</figcaption>
+      </figure>
+
+      <div class="footer-links-col">
+        <h4>Navigate</h4>
+        <ul class="footer-list">
+          <li><a href="CodeArena.html">Home</a></li>
+          <li><a href="CodeArena1.html">Problem Catalog</a></li>
+          <li><a href="CodeArena4.html">Coding Workspace</a></li>
+          <li><a href="CodeArena3.html">Pattern Cheat Sheet</a></li>
+          <li><a href="CodeArena2.html">Submissions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-note">
+        <h4>Originality Note</h4>
+        <p class="muted">
+          &copy; 2026 CodeArena. All branding, layout, problem stories, examples, hints, and test cases are original work created for CodeArena.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="CodeArena1.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

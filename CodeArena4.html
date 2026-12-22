@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solve CodeArena problems with a resizable split-pane IDE, line numbers, dry-run step tracer, console.log debugging, and sandboxed JavaScript test runner.">
+  <title>Workspace &mdash; CodeArena</title>
+  <link rel="icon" type="image/png" href="assets/codearena-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="CodeArena.css">
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="CodeArena.html" aria-label="CodeArena Home">
+        <img class="brand-icon" src="assets/codearena-icon.png" alt="CodeArena emblem" width="38" height="38">
+        <span class="brand-wordmark">Code<span class="brand-accent">Arena</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="CodeArena.html">Home</a></li>
+        <li><a class="nav-link" href="CodeArena1.html">Problems</a></li>
+        <li><a class="nav-link active" href="CodeArena4.html" aria-current="page">Workspace</a></li>
+        <li class="dropdown">
+          <a class="nav-link dropdown-trigger" href="CodeArena1.html">Topics &#9662;</a>
+          <ul class="dropdown-menu" id="topic-dropdown">
+            <li><a href="CodeArena1.html?topic=All" data-topic-pick="All">All Topics</a></li>
+            <li><a href="CodeArena1.html?topic=Arrays" data-topic-pick="Arrays">Arrays</a></li>
+            <li><a href="CodeArena1.html?topic=Strings" data-topic-pick="Strings">Strings</a></li>
+            <li><a href="CodeArena1.html?topic=Hash+Maps" data-topic-pick="Hash Maps">Hash Maps</a></li>
+            <li><a href="CodeArena1.html?topic=Stacks" data-topic-pick="Stacks">Stacks</a></li>
+            <li><a href="CodeArena1.html?topic=Dynamic+Programming" data-topic-pick="Dynamic Programming">Dynamic Programming</a></li>
+            <li><a href="CodeArena1.html?topic=Sliding+Window" data-topic-pick="Sliding Window">Sliding Window</a></li>
+            <li><a href="CodeArena1.html?topic=Binary+Search" data-topic-pick="Binary Search">Binary Search</a></li>
+            <li><a href="CodeArena1.html?topic=Two+Pointers" data-topic-pick="Two Pointers">Two Pointers</a></li>
+            <li><a href="CodeArena1.html?topic=Intervals" data-topic-pick="Intervals">Intervals</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="CodeArena3.html">Patterns</a></li>
+        <li><a class="nav-link" href="CodeArena2.html">Submissions</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="streak-pill" id="nav-streak" title="Current daily streak">&#9733; 0 day streak</span>
+        <div class="theme-switcher" id="theme-switcher">
+          <button type="button" class="btn btn-ghost theme-toggle-btn" id="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Change website theme">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span id="theme-current-label">Midnight</span>
+            <span class="theme-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Select website theme">
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="true" class="theme-option" data-theme-value="midnight">
+                <span class="theme-swatch swatch-midnight" aria-hidden="true"></span>
+                <span class="theme-option-name">Midnight</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="light">
+                <span class="theme-swatch swatch-light" aria-hidden="true"></span>
+                <span class="theme-option-name">Daylight</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="amber">
+                <span class="theme-swatch swatch-amber" aria-hidden="true"></span>
+                <span class="theme-option-name">Amber Code</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" aria-checked="false" class="theme-option" data-theme-value="violet">
+                <span class="theme-swatch swatch-violet" aria-hidden="true"></span>
+                <span class="theme-option-name">Cyber Violet</span>
+                <span class="theme-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main ide-main">
+    <section class="workspace-section ide-section" id="workspace-section" aria-labelledby="workspace-title">
+      <!-- Compact IDE Top Toolbar -->
+      <div class="workspace-topbar ide-topbar">
+        <div class="workspace-nav-group">
+          <a class="btn btn-ghost btn-small" href="CodeArena1.html">&larr; Problems</a>
+          <button type="button" class="btn btn-outline btn-small" id="prev-problem-btn" title="Previous problem">&larr; Prev</button>
+          <span class="workspace-counter" id="workspace-counter">Problem 1 of 8</span>
+          <button type="button" class="btn btn-outline btn-small" id="next-problem-btn" title="Next problem">Next &rarr;</button>
+          <button type="button" class="btn btn-ghost btn-small" id="ws-random-btn" title="Pick a random problem">&#127922; Random</button>
+        </div>
+
+        <div class="timer-group">
+          <span class="live-dot" id="timer-dot"></span>
+          <time id="timer-display" datetime="PT0M0S">00:00</time>
+          <button type="button" class="btn btn-ghost btn-small" id="timer-toggle-btn">Start</button>
+          <button type="button" class="btn btn-ghost btn-small" id="timer-reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <!-- Resizable Split-Pane IDE -->
+      <div class="ide-split" id="ide-split">
+        <!-- Left Pane: Tabbed Problem Description, Trace, Hints & Problem Submissions -->
+        <article class="ide-pane ide-left">
+          <div class="pane-tabs" role="tablist" aria-label="Problem tabs">
+            <button type="button" class="pane-tab is-active" role="tab" aria-selected="true" data-left-tab="description">Description</button>
+            <button type="button" class="pane-tab" role="tab" aria-selected="false" data-left-tab="trace">Dry-Run Trace</button>
+            <button type="button" class="pane-tab" role="tab" aria-selected="false" data-left-tab="hints">Hints &amp; Complexity</button>
+            <button type="button" class="pane-tab" role="tab" aria-selected="false" data-left-tab="history">Submissions<span class="pane-tab-badge" id="ws-sub-count">0</span></button>
+          </div>
+
+          <div class="pane-body">
+            <!-- Tab 1: Description -->
+            <div class="tab-panel is-active" data-left-panel="description">
+              <div class="problem-head">
+                <div>
+                  <h1 class="workspace-problem-title" id="workspace-title">Loading problem...</h1>
+                  <div class="badge-row">
+                    <span class="difficulty-badge" id="workspace-difficulty" data-difficulty="Easy">Easy</span>
+                    <span class="topic-badge" id="workspace-topic">Arrays</span>
+                    <span class="status-badge" id="workspace-status">Unsolved</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-small" id="bookmark-btn" aria-label="Bookmark problem">&#9734; Save</button>
+              </div>
+
+              <div class="problem-body" id="workspace-description">
+                <!-- Populated by JS -->
+              </div>
+
+              <h3 class="ide-subhead">Examples</h3>
+              <div id="workspace-examples">
+                <!-- Populated by JS -->
+              </div>
+
+              <h3 class="ide-subhead">Constraints</h3>
+              <ul class="constraints-list" id="workspace-constraints">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+
+            <!-- Tab 2: Interactive Dry-Run Trace (CodeArena Signature Feature) -->
+            <div class="tab-panel" data-left-panel="trace">
+              <h2 class="workspace-problem-title">Interactive Dry-Run Trace</h2>
+              <p class="muted trace-caption" id="trace-caption">Walk through how the algorithm moves across the sample input.</p>
+              <div class="trace-controls">
+                <button type="button" class="btn btn-outline btn-small" id="trace-prev-btn">&larr; Step Back</button>
+                <span class="trace-step-label" id="trace-step-label">Step 1 / 1</span>
+                <button type="button" class="btn btn-outline btn-small" id="trace-next-btn">Next Step &rarr;</button>
+              </div>
+              <div class="table-wrap">
+                <table class="trace-table">
+                  <thead>
+                    <tr>
+                      <th>Step</th>
+                      <th>State</th>
+                      <th>Decision</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trace-tbody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 3: Hints & Target Complexity -->
+            <div class="tab-panel" data-left-panel="hints">
+              <h2 class="workspace-problem-title">Hints &amp; Target Complexity</h2>
+              <p class="muted">Read hints one at a time before peeking at your final submission.</p>
+
+              <h3 class="ide-subhead">Step-by-Step Hints</h3>
+              <ol class="hints-list" id="workspace-hints">
+                <!-- Populated by JS -->
+              </ol>
+
+              <h3 class="ide-subhead">Target Complexity</h3>
+              <dl class="complexity-list" id="workspace-complexity">
+                <!-- Populated by JS -->
+              </dl>
+            </div>
+
+            <!-- Tab 4: Submissions for Current Problem -->
+            <div class="tab-panel" data-left-panel="history">
+              <h2 class="workspace-problem-title">Your Submissions</h2>
+              <p class="muted">Saved runs for this specific challenge. Click <strong>Load</strong> to restore code in the editor.</p>
+              <div class="table-wrap" style="margin-top: 14px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Verdict</th>
+                      <th>Passed</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ws-submissions-tbody">
+                    <tr>
+                      <td colspan="4" class="empty-cell">No submissions for this problem yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Draggable Resizer Handle -->
+        <div class="split-resizer" id="split-resizer" role="separator" aria-orientation="vertical" aria-label="Resize workspace panes" tabindex="0"></div>
+
+        <!-- Right Pane: Line-Number Code Editor + Tabbed Console -->
+        <aside class="ide-pane ide-right">
+          <div class="editor-header">
+            <div class="editor-lang-pill">
+              <span>JS</span>
+              <code id="fn-signature">solve()</code>
+            </div>
+            <div class="editor-header-actions">
+              <button type="button" class="btn btn-ghost editor-tool-btn" id="font-dec-btn" title="Decrease editor font size">A&minus;</button>
+              <button type="button" class="btn btn-ghost editor-tool-btn" id="font-inc-btn" title="Increase editor font size">A+</button>
+              <button type="button" class="btn btn-ghost editor-tool-btn" id="reset-code-btn" title="Reset starter code">Reset</button>
+            </div>
+          </div>
+
+          <form id="editor-form" class="ide-editor-form" aria-label="JavaScript code editor">
+            <div class="ide-editor-wrap">
+              <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+              <div class="editor-code-stage">
+                <div class="active-line-bar" id="active-line-bar" aria-hidden="true"></div>
+                <pre id="code-highlight" class="code-highlight" aria-hidden="true"><code id="code-highlight-inner"></code></pre>
+                <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Write your JavaScript function here..."></textarea>
+              </div>
+            </div>
+
+            <div class="editor-statusbar">
+              <span class="cursor-pos" id="cursor-pos">Ln 1, Col 1 &bull; <kbd>Ctrl</kbd>+<kbd>Enter</kbd> Run &bull; <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> Submit</span>
+              <div class="ide-actions">
+                <button type="button" class="btn btn-outline btn-small" id="run-sample-btn">&#9654; Run</button>
+                <button type="submit" class="btn btn-primary btn-small" id="submit-btn">&#10003; Submit</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Bottom Tabbed Console -->
+          <div class="ide-console">
+            <div class="pane-tabs" role="tablist" aria-label="Console tabs">
+              <button type="button" class="pane-tab is-active" role="tab" aria-selected="true" data-console-tab="cases">Testcases</button>
+              <button type="button" class="pane-tab" role="tab" aria-selected="false" data-console-tab="results">Test Result</button>
+            </div>
+
+            <div class="console-body">
+              <!-- Console Tab 1: Interactive Sample Testcases -->
+              <div class="tab-panel is-active" data-console-panel="cases">
+                <div class="case-pills" id="sample-case-pills">
+                  <!-- Populated by JS -->
+                </div>
+                <div class="case-detail-box" id="sample-case-detail">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Console Tab 2: Live Test Results + console.log Stdout -->
+              <div class="tab-panel" data-console-panel="results">
+                <div class="verdict-banner">
+                  <span class="verdict-badge" id="verdict-badge" data-verdict="idle">Ready</span>
+                  <span class="muted" id="results-summary">Click <strong>Run</strong> to test examples or <strong>Submit</strong> for hidden edge cases.</span>
+                </div>
+                <div class="case-pills" id="result-case-pills">
+                  <!-- Populated by JS -->
+                </div>
+                <div id="test-results-list" class="test-results-list">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sandboxed iframe used exclusively to execute untrusted JavaScript test runs safely -->
+  <iframe
+    id="sandbox-runner"
+    class="runner-frame"
+    title="CodeArena sandboxed JavaScript test runner"
+    sandbox="allow-scripts"
+  ></iframe>
+
+  <script src="CodeArena1.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
